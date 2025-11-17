@@ -1,0 +1,31 @@
+input_path: "data/raw/audio2.mp3"   
+
+
+output:
+  base_name: "augmented_output"
+  formats:
+    - "mp3"
+    - "wav"
+
+effects:
+
+  - name: "combine"
+    params:
+      bg_path: "data/raw/audio1.mp3"    # audio secondaire
+      bg_volume: -15     
+
+
+  - name: "bandpass"          #filtre passe-bande
+    params:                   # seules les fréquences entre 300 et 3000 Hz restent
+      low: 300                
+      high: 3000               
+                              
+  - name: "pitchshift"         #changement de hauteur (pitch)
+    params:
+      semitones: -2            # Nombre de demi-tons à descendre
+                              # -2 → la voix ou le son devient légèrement plus grave
+
+  - name: "mixnoise"           #ajout de bruit
+    params:
+      noise_level: 0.05        # Intensité du bruit à mélanger dans l'audio
+                              # 0 = pas de bruit, 1 = très bruyant
